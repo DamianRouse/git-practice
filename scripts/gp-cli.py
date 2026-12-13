@@ -8,7 +8,7 @@ def main():
   rows = readFile(Path("data/cards.csv"))
   cardBase = CardBase()
   cardBase.loadCards(rows)
-  print(cardBase)
+  #print(cardBase)
   cardBase.printAll()
   #cardBase.printCards()
   #cardBase.printIssues()

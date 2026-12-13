@@ -1,4 +1,5 @@
 import os
+import re
 from scripts.card import Card
 
 class CardBase():
@@ -35,10 +36,6 @@ class CardBase():
       self.issues.append("Invalid File: Missing card rows")
       return
 
-    if self.linkStart == "":
-      filtered = [card[1] for card in cardRows if card[1] != ""]
-      self.linkStart = os.path.commonpath(filtered)
-
     for number, row in enumerate(cardRows, start=0):
       try:
         newCard = Card(row, self.linkStart)
@@ -49,6 +46,14 @@ class CardBase():
         self.issues.append(f"Record {number}: {error} - needs to be an integer")
       except Exception as error:
         self.issues.append(f"Record {number}: {error}")
+
+    if self.linkStart == "":
+          filtered = [card[1].strip() for card in cardRows if card[1] != ""]
+          #print(f"Filtered: {filtered}")
+          self.linkStart = os.path.commonpath(filtered)
+          self.linkStart = self.linkStart.replace("\\", "/") + "/"
+          self.linkStart = re.sub(r"^https:/", "https://", self.linkStart)
+          #print(self.linkStart)
 
   def __str__(self):
     return f"CardBase: {len(self.cards)} cards, {len(self.issues)} issues"
