@@ -1,5 +1,6 @@
 from pathlib import Path
 from scripts.reader import readFile
+from scripts.reader import saveFile
 from scripts.cardBase import CardBase
 from scripts.hand import Hand
 from scripts.card import Card
@@ -28,21 +29,23 @@ def main():
 
   cardBase = CardBase()
   cardBase.loadCards(rows)
-  #TestCardBase(cardBase)
+  TestCardBase(cardBase)
   assert not cardBase.empty, "CardBase is empty"
   
   newHand = Hand([])
   for i in range(5):
-        card = cardBase.getRandomCard()
-        newHand.addCard(card)
+    card = cardBase.getRandomCard()
+    newHand.addCard(card)
   #TestHand(newHand, cardBase)
   assert not newHand.empty, "Hand is empty"
 
   cardToBeUsed = newHand.getCardByIndex(newHand.count - 1)
   specialCard = SpecialCard.makeFromCard(cardToBeUsed)
-  TestSpecialCard(specialCard, newHand)
+  #TestSpecialCard(specialCard, newHand)
+  assert not specialCard is None, "Hand is empty"
   
+  saveFile(*cardBase.convertToCSV(), Path("data/writtenCards.csv"))
 
 
 if __name__ == "__main__":
-    main()
+  main()

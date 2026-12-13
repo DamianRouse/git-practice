@@ -28,11 +28,14 @@ class CardBase():
       self.issues.append("Empty File")
       return
 
+    starter = 2
+
     #Check if all cards use a prefix in their links
     if rows[0][0] == "prefix":
       self.prefix = rows[0][1]
       #move to next row
       cardRows = rows[1:]
+      starter = 3
     else:
       cardRows = rows
 
@@ -50,7 +53,7 @@ class CardBase():
       return
 
     #attempt to make cards from each card row
-    for number, row in enumerate(cardRows, start=0):
+    for number, row in enumerate(cardRows, start=starter):
       try:
         newCard = Card(row, self.prefix)
         #Check for duplicate names
@@ -69,9 +72,11 @@ class CardBase():
       #print(f"Filtered: {filtered}")
       #find the common path then convert back to url path rather than filepath
       self.prefix = os.path.commonpath(filtered)
-      self.prefix = self.prefix.replace("\\", "/") + "/"
+      self.prefix = self.prefix.replace("\\", "/") + "/" if self.prefix != "" else ""
       self.prefix = re.sub(r"^https:/", "https://", self.prefix)
       #print(self.prefix)
+
+    self.cards = sorted(self.cards,key= lambda x : (x.type, x.name))
 
   
 
@@ -84,9 +89,9 @@ class CardBase():
   def printCards(self, shortLink : bool = False):
     for card in self.cards:
       if shortLink:
-        print(f"Name: {card.name}, Front Link: {card.shortLink}, Type: {card.type}")
+        print(f"Name: {card.name}, SFrontLink: {card.shortLink}, Type: {card.type}")
       else:
-        print(f"Name: {card.name}, Front Link: {card.frontLink}, Type: {card.type}")
+        print(f"Name: {card.name}, FrontLink: {card.frontLink}, Type: {card.type}")
 
   def printIssues(self):
     for issue in self.issues:
@@ -101,3 +106,10 @@ class CardBase():
     if amount <= self.count:
       return random.sample(self.cards, amount)
     return None
+
+  def convertToCSV(self) -> tuple[str, list[str]] | None :
+    holderOfStrings = []
+    for card in self.cards:
+      newFrontURL = re.sub(rf"^{re.escape(self.prefix)}", "", card.frontLink)
+      holderOfStrings.append(",".join([card.name,newFrontURL,str(card.type)]))
+    return self.prefix, holderOfStrings
