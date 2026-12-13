@@ -6,7 +6,19 @@ This project exists to practice Git
 
 Within this project is an example breakdown of a card reader with additional functionality much like TabletopSimulator. It 'loads' cards from a file and creates a hand out of the cards. The functionality of the cards is non-existent but will serve as a blueprint for future use.
 
-## Authors
+
+\## How to Run
+
+```bash
+python -m scripts.gp-cli
+```
+
+
+
+
+\## Authors
+
+
 
 Damian Rouse (damianr2000@hotmail.com)
 
