@@ -1,48 +1,28 @@
-\# Git Practice
-
-
+# Git Practice
 
 This project exists to practice Git
 
-
-
-\## Description
-
-
+## Description
 
 Within this project is an example breakdown of a card reader with additional functionality much like TabletopSimulator. It 'loads' cards from a file and creates a hand out of the cards. The functionality of the cards is non-existent but will serve as a blueprint for future use.
 
-
-
-\## Authors
-
-
+## Authors
 
 Damian Rouse (damianr2000@hotmail.com)
 
+## License \& Intellectual Property
 
-
-\## License \& Intellectual Property
-
-
-
-\### 1. Project Code \& External Links
+### 1. Project Code \& External Links
 
 All original source code, scripts, and documentation in this repository—as well as the compilation and integration of external Steam Workshop/file links—are the intellectual property of \*\*Damian Rouse\*\* and are licensed under the \*\*GNU GPLv3\*\*.
-
-
 
 \* \*\*Permitted Use:\*\* You are free to use, modify, and distribute the original source code and repository structure in accordance with the terms of the project license.
 
 \* \*\*External Steam Files:\*\* Links to Steam files or Steam Workshop items are provided solely as references and remain subject to the Steam Subscriber Agreement and any terms set by their respective uploaders.
 
-
-
 \---
 
-
-
-\### 2. Third-Party Assets \& Pokémon Intellectual Property
+### 2. Third-Party Assets \& Pokémon Intellectual Property
 
 While the codebase and link structure belong to the project creator, \*\*all game assets, artwork, audio, characters, names, and related media contained within the linked Steam files remain the sole intellectual property of their respective owners.\*\*
 
